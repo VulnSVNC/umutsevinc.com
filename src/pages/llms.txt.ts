@@ -27,7 +27,11 @@ export function GET({ site }: APIContext) {
     }),
     '',
     '## In-progress / coordinated disclosure',
-    ...pending.map((p: any) => `- ${p.product} — ${p.title} (${p.process})`),
+    ...pending.map((p: any) =>
+      p.status === 'reserved' && p.cveId
+        ? `- ${p.product} — ${p.title} — ${p.cveId} (reserved, not yet published; coordinating with ${p.process})`
+        : `- ${p.product} — ${p.title} (${p.process})`
+    ),
     '',
     '## Links',
     `- Homepage: ${base}/`,
