@@ -22,5 +22,17 @@
     "title": "Auth Bypass to Order Status Forgery",
     "process": "Siber Güvenlik Başkanlığı",
     "status": "coordinated-disclosure"
+  },
+  {
+    "product": "PayTR Magento 2 Payment",
+    "title": "Use of Hard-coded Cryptographic Key (CWE-321)",
+    "process": "Siber Güvenlik Başkanlığı",
+    "status": "reserved"
+  },
+  {
+    "product": "PayTR Magento 2 Bank Transfer",
+    "title": "Improper Verification of Cryptographic Signature (CWE-347)",
+    "process": "Siber Güvenlik Başkanlığı",
+    "status": "reserved"
   }
 ]
