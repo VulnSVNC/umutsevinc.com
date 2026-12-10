@@ -1,5 +1,51 @@
 [
   {
+    "id": "CVE-2026-147818",
+    "product": "Open-Generative-AI",
+    "title": "Open-Generative-AI Desktop 2.1.0 DOM XSS via Wan2GP MCP Server",
+    "vulnType": "Open-Generative-AI Desktop 2.1.0 DOM XSS via Wan2GP MCP Server",
+    "cwe": [
+      "CWE-79",
+      "CWE-22"
+    ],
+    "cvss": {
+      "v4": 6,
+      "v31": 5.9
+    },
+    "language": [
+      "JavaScript",
+      "Electron"
+    ],
+    "status": "patched",
+    "affected": "0",
+    "fixedIn": "33a4c53",
+    "repo": "https://github.com/VulnSVNC/CVE-2026-147818",
+    "rootCause": {
+      "en": "Open-Generative-AI desktop (Electron) through build 2.1.0, prior to commit 33a4c53, contains a DOM-based cross-site scripting vulnerability that allows an attacker controlling or intercepting the configured Wan2GP MCP server to inject unescaped progress status strings into the generate button's innerHTML in VideoStudio.js and ImageStudio.js, executing in the renderer due to the absence of a Content Security Policy. Attackers can leverage the injected script to invoke the preload wan2gp generate bridge with an arbitrary absolute file path, exploiting weak validation in inputPath() within wan2gpProvider.js to read and exfiltrate sensitive local files such as SSH keys and credential files to an attacker-controlled server.",
+      "tr": "Masaüstü (Electron) derlemesinde, kullanıcı uygulamayı uzak bir Wan2GP üretim sunucusuna yönlendirdiğinde, sunucunun gönderdiği ilerleme mesajları arayüze innerHTML ile sanitize edilmeden basılıyor ve paketlenmiş uygulamada CSP yok. Böylece sunucuyu kontrol eden veya trafiği araya girip değiştiren bir saldırgan renderer içinde kod çalıştırabiliyor; enjekte edilen betik mutlak dosya yolu kabul eden preload generate köprüsünü çağırıp zayıf doğrulamayı istismar ederek SSH anahtarları gibi hassas yerel dosyaları okuyup saldırganın sunucusuna sızdırabiliyor."
+    },
+    "impact": null,
+    "poc": null,
+    "references": [
+      {
+        "label": "Researcher Disclosure",
+        "url": "https://github.com/Anil-matcha/Open-Generative-AI/issues/442"
+      },
+      {
+        "label": "Pull Request",
+        "url": "https://github.com/Anil-matcha/Open-Generative-AI/pull/443"
+      },
+      {
+        "label": "Patch Commit",
+        "url": "https://github.com/Anil-matcha/Open-Generative-AI/commit/33a4c53738d4d032eacec1c6c7928020ec68b9b5"
+      },
+      {
+        "label": "VulnCheck Advisory: Open-Generative-AI Desktop 2.1.0 DOM XSS via Wan2GP MCP Server",
+        "url": "https://www.vulncheck.com/advisories/open-generative-ai-desktop-2.1.0-dom-xss-via-wan2gp-mcp-server"
+      }
+    ]
+  },
+  {
     "id": "CVE-2026-136131",
     "product": "hping3",
     "title": "hping3 Out-of-Bounds Write in display_ipopt() via IP Record Route Option",

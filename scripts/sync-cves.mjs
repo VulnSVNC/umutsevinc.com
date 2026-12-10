@@ -146,7 +146,14 @@ async function syncWriteup(id) {
 async function main() {
   const existing = JSON.parse(await readFile(DATA, 'utf8'));
   const byId = new Map(existing.map((c) => [c.id, c]));
-  const candidates = new Set([...byId.keys(), ...(await nvdCandidates())]);
+  // NVD'nin yeni yayımlanan kayıtları indexlemesi saatler/günler sürebiliyor;
+  // bu yüzden bir CVE henüz NVD'de görünmese bile EXTRA_CVE_IDS ile elle
+  // (virgülle ayrılmış) eklenerek hemen senkronize edilebilir.
+  const extraIds = (process.env.EXTRA_CVE_IDS ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+  const candidates = new Set([...byId.keys(), ...(await nvdCandidates()), ...extraIds]);
 
   const out = new Map();
   const unverified = [];
