@@ -9,8 +9,8 @@
       "CWE-22"
     ],
     "cvss": {
-      "v4": 6,
-      "v31": 5.9
+      "v4": 7,
+      "v31": 7.1
     },
     "language": [
       "JavaScript",
