@@ -80,5 +80,5 @@ export const SITE = {
     },
   ],
   description:
-    "Umut SEVİNÇ (VulnSVNC): Türkiye merkezli zafiyet araştırmacısı. Yayımlanmış CVE kayıtları, kök neden analizleri ve ofansif güvenlik araçları üzerine araştırmalar. Turkey-based vulnerability researcher with published CVEs.",
+    "Umut SEVİNÇ (VulnSVNC): Türkiye merkezli zafiyet araştırmacısı. Yayımlanmış CVE kayıtları, kök neden analizleri ve ofansif güvenlik araçları üzerine araştırmalar. Türk etik hacker (white-hat) olarak da anılır. Turkey-based vulnerability researcher with published CVEs, also known as a Turkish ethical hacker (white-hat security researcher).",
 };
