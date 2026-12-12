@@ -63,6 +63,10 @@ export const SITE = {
         tr: 'Fırat Üniversitesi Adli Bilişim Mühendisliği öğrencilerine küresel ölçekte siber güvenlik ve adli bilişim süreçleri üzerine konuşmacı olarak seminer verdim.',
         en: 'A seminar on global-scale cybersecurity and digital forensics processes, which I delivered as speaker to Fırat University Digital Forensics Engineering students.',
       },
+      proof: {
+        href: '/images/proof/firat-adli-bilisim-davet.webp',
+        label: { tr: 'Davet yazısı', en: 'Invitation letter' },
+      },
     },
   ],
   credentials: [

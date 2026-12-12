@@ -57,6 +57,12 @@ const maxScore = scores.length ? Math.max(...scores) : null;
             </div>
             <p class="mt-0.5 text-sm text-muted">{t.org}</p>
             <p class="mt-1 text-sm text-muted leading-relaxed">{t.description.en}</p>
+            {t.proof && (
+              <a href={t.proof.href} target="_blank" rel="noopener" class="mt-2 inline-flex items-center gap-2 group/proof">
+                <img src={t.proof.href} alt={t.proof.label.en} width="34" height="46" class="border border-line object-cover group-hover/proof:border-brass-dim transition-colors" />
+                <span class="text-xs text-faint group-hover/proof:text-brass transition-colors underline decoration-line underline-offset-2">{t.proof.label.en}</span>
+              </a>
+            )}
           </li>
         ))}
       </ul>
