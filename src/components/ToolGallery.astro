@@ -68,7 +68,12 @@ const items = (cvesData as any[])
         </p>
         <div class="px-4 pb-5 pt-3.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-xs text-brass">{cve.id}</span>
+            <span class="font-mono text-xs text-brass inline-flex items-center gap-1.5">
+              {cve.id}
+              {cve.status === 'unpatched' && (
+                <span class="text-[10px] font-sans font-semibold text-critical border border-critical/40 px-1 py-px tracking-wide">0-Day</span>
+              )}
+            </span>
             {score != null ? <span class={`font-mono text-xs ${sev.text}`}>{score.toFixed(1)}</span> : null}
           </div>
           <h3 class="mt-1.5 font-serif text-lg text-ink group-hover:text-brass transition-colors">{cve.product}</h3>
