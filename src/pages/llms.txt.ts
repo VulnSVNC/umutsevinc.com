@@ -3,10 +3,12 @@ import cves from '../data/cves.json';
 import pending from '../data/pending.json';
 import { SITE } from '../data/site';
 import { topScore } from '../lib/cve';
+import { readPosts } from '../lib/posts';
 
 export function GET({ site }: APIContext) {
   const base = String(site).replace(/\/$/, '');
   const sorted = [...cves].sort((a: any, b: any) => (topScore(b) ?? -1) - (topScore(a) ?? -1));
+  const posts = readPosts();
 
   const lines = [
     `# ${SITE.fullName} (${SITE.handle})`,
@@ -33,6 +35,9 @@ export function GET({ site }: APIContext) {
         ? `- ${p.product} — ${p.title} — ${p.cveId} (reserved, not yet published; coordinating with ${p.process})`
         : `- ${p.product} — ${p.title} (${p.process})`
     ),
+    '',
+    '## Writing (methodology)',
+    ...posts.map((p: any) => `- ${p.title.tr} (${p.date}) — ${base}/yazilar/${p.slug}`),
     '',
     '## Links',
     `- Homepage: ${base}/`,

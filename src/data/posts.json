@@ -1,0 +1,12 @@
+[
+  {
+    "slug": "sink-ten-kaynaga",
+    "date": "2026-12-14",
+    "tags": ["metodoloji", "zafiyet araştırma"],
+    "title": { "tr": "Sink'ten Kaynağa: Bir Zafiyetin İzini Sürmek", "en": null },
+    "excerpt": {
+      "tr": "Yaygın kullanılan güvenlik araçlarında zafiyet ararken izlediğim yöntem: sink tespiti, tersten kod analizi, giriş yüzeyinin keşfi, parse sürecinin incelenmesi ve test etme.",
+      "en": null
+    }
+  }
+]

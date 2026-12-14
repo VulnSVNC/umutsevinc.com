@@ -1,18 +1,23 @@
 import type { APIContext } from 'astro';
 import cves from '../data/cves.json';
 import { slugOf } from '../lib/cve';
+import { readPosts } from '../lib/posts';
 
 export function GET({ site }: APIContext) {
   const base = String(site).replace(/\/$/, '');
+  const posts = readPosts();
   const urls = [
     '/',
     '/cve',
+    '/yazilar',
     '/tr/hakkinda',
     '/en',
     '/en/cve',
+    '/en/yazilar',
     '/en/about',
     ...cves.map((c) => `/cve/${slugOf(c.id)}`),
     ...cves.map((c) => `/en/cve/${slugOf(c.id)}`),
+    ...posts.map((p) => `/yazilar/${p.slug}`),
   ];
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
