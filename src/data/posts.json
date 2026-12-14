@@ -3,10 +3,14 @@
     "slug": "sink-ten-kaynaga",
     "date": "2026-12-14",
     "tags": ["metodoloji", "zafiyet araştırma"],
-    "title": { "tr": "Sink'ten Kaynağa: Bir Zafiyetin İzini Sürmek", "en": null },
+    "tagsEn": ["methodology", "vulnerability research"],
+    "title": {
+      "tr": "Sink'ten Kaynağa: Bir Zafiyetin İzini Sürmek",
+      "en": "From Sink to Source: Tracing a Vulnerability"
+    },
     "excerpt": {
       "tr": "Yaygın kullanılan güvenlik araçlarında zafiyet ararken izlediğim yöntem: sink tespiti, tersten kod analizi, giriş yüzeyinin keşfi, parse sürecinin incelenmesi ve test etme.",
-      "en": null
+      "en": "My method for finding vulnerabilities in widely used security tooling: sink identification, backward code analysis, discovering the input surface, analyzing the parsing process, and testing."
     }
   }
 ]

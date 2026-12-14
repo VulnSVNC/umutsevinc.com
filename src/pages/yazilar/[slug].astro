@@ -1,16 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { SITE } from '../../data/site';
-import { readPosts, readPostBody } from '../../lib/posts';
+import { readPosts, readPostBody, hasEnBody } from '../../lib/posts';
 
 export function getStaticPaths() {
   return readPosts().map((p) => ({
     params: { slug: p.slug },
-    props: { post: p, bodyHtml: readPostBody(p.slug) },
+    props: { post: p, bodyHtml: readPostBody(p.slug), hasEn: hasEnBody(p.slug) },
   }));
 }
 
-const { post, bodyHtml } = Astro.props as { post: any; bodyHtml: string | null };
+const { post, bodyHtml, hasEn } = Astro.props as { post: any; bodyHtml: string | null; hasEn: boolean };
 const base = String(Astro.site).replace(/\/$/, '');
 const path = `/yazilar/${post.slug}`;
 const url = base + path;
@@ -34,7 +34,7 @@ const blogPosting = {
   description={post.excerpt.tr}
   path={path}
   ogType="article"
-  alternates={[{ hreflang: 'tr', path }]}
+  alternates={hasEn ? [{ hreflang: 'tr', path }, { hreflang: 'en', path: `/en/yazilar/${post.slug}` }] : [{ hreflang: 'tr', path }]}
 >
   <script type="application/ld+json" set:html={JSON.stringify(blogPosting)} slot="head" />
 

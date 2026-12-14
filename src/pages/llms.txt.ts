@@ -3,7 +3,7 @@ import cves from '../data/cves.json';
 import pending from '../data/pending.json';
 import { SITE } from '../data/site';
 import { topScore } from '../lib/cve';
-import { readPosts } from '../lib/posts';
+import { readPosts, hasEnBody } from '../lib/posts';
 
 export function GET({ site }: APIContext) {
   const base = String(site).replace(/\/$/, '');
@@ -37,7 +37,10 @@ export function GET({ site }: APIContext) {
     ),
     '',
     '## Writing (methodology)',
-    ...posts.map((p: any) => `- ${p.title.tr} (${p.date}) — ${base}/yazilar/${p.slug}`),
+    ...posts.map((p: any) => {
+      const en = hasEnBody(p.slug) ? ` — EN: ${base}/en/yazilar/${p.slug}` : '';
+      return `- ${p.title.tr} (${p.date}) — ${base}/yazilar/${p.slug}${en}`;
+    }),
     '',
     '## Links',
     `- Homepage: ${base}/`,

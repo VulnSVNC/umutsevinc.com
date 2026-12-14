@@ -34,6 +34,7 @@ export interface Post {
   slug: string;
   date: string;
   tags: string[];
+  tagsEn?: string[];
   title: { tr: string; en: string | null };
   excerpt: { tr: string; en: string | null };
 }
@@ -56,4 +57,8 @@ export function readPostBody(slug: string, lang: 'tr' | 'en' = 'tr'): string | n
   const md = fs.readFileSync(file, 'utf-8');
   const html = marked.parse(md, { async: false }) as string;
   return sanitizeHtml(html, SANITIZE_OPTIONS);
+}
+
+export function hasEnBody(slug: string): boolean {
+  return fs.existsSync(nodePath.join(postsEnDir, `${slug}.md`));
 }
