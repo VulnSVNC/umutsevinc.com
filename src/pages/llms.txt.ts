@@ -23,7 +23,8 @@ export function GET({ site }: APIContext) {
     '## Published CVE records',
     ...sorted.map((c: any) => {
       const s = topScore(c);
-      return `- ${c.id} — ${c.product}: ${c.vulnType}${s != null ? ` (CVSS ${s.toFixed(1)})` : ''} — ${base}/cve/${c.id.toLowerCase()}`;
+      const zeroDay = c.status === 'unpatched' ? ' [0-DAY: no vendor patch available]' : '';
+      return `- ${c.id} — ${c.product}: ${c.vulnType}${s != null ? ` (CVSS ${s.toFixed(1)})` : ''}${zeroDay} — ${base}/cve/${c.id.toLowerCase()}`;
     }),
     '',
     '## In-progress / coordinated disclosure',

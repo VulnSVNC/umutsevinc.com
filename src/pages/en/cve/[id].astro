@@ -50,6 +50,7 @@ const techArticle = {
   inLanguage: ['tr', 'en'],
   author: { '@type': 'Person', '@id': `${base}/#person`, name: SITE.fullName, alternateName: SITE.alternateNames },
   mainEntityOfPage: url,
+  ...(cve.status === 'unpatched' ? { keywords: '0-day, unpatched vulnerability, no vendor fix available' } : {}),
 };
 const sourceCode = cve.repo
   ? {
@@ -169,7 +170,10 @@ const facts: [string, string][] = [
       </div>
       <div>
         <dt class="text-faint">Status</dt>
-        <dd class={`mt-0.5 ${st.text}`}>{st.en}{cve.fixedIn ? <span class="text-ink"> ({cve.fixedIn})</span> : null}</dd>
+        <dd class={`mt-0.5 ${st.text}`}>
+          {st.en}{cve.fixedIn ? <span class="text-ink"> ({cve.fixedIn})</span> : null}
+          {cve.status === 'unpatched' && <span class="ml-1.5 text-critical font-semibold">· 0-Day</span>}
+        </dd>
       </div>
       {facts.map(([k, v]) => (
         <div>

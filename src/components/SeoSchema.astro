@@ -33,6 +33,7 @@ const graph = {
         author: { '@id': `${base}/#person` },
         about: c.product,
         identifier: c.id,
+        ...(c.status === 'unpatched' ? { keywords: '0-day, unpatched vulnerability, no vendor fix available' } : {}),
       })),
     },
     {
