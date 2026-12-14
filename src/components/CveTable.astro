@@ -20,7 +20,7 @@ const langs = [...new Set(cves.flatMap((c) => c.language))].sort();
     const sev = severity(s);
     return (
       <a href={`${prefix}/cve/${slugOf(c.id)}`} data-row data-lang={c.language.join(' ').toLowerCase()}
-          data-text={`${c.id} ${c.product} ${c.vulnType} ${c.cwe.join(' ')} ${c.language.join(' ')}`.toLowerCase()}
+          data-text={`${c.id} ${c.product} ${c.vulnType} ${c.cwe.join(' ')} ${c.language.join(' ')}${c.status === 'unpatched' ? ' 0-day' : ''}`.toLowerCase()}
           class:list={[
             'group relative block border border-l-[3px] bg-surface p-5 transition-all duration-200 hover:border-brass-dim hover:-translate-y-0.5',
             sev.border,
@@ -30,7 +30,12 @@ const langs = [...new Set(cves.flatMap((c) => c.language))].sort();
           ]}
           style={sev.emphasize ? `--sev-glow: color-mix(in srgb, var(--color-${sev.label.toLowerCase()}) 45%, transparent)` : undefined}>
         <div class="flex items-center justify-between gap-3">
-          <span class="font-mono text-xs text-brass">{c.id}</span>
+          <span class="font-mono text-xs text-brass inline-flex items-center gap-1.5">
+            {c.id}
+            {c.status === 'unpatched' && (
+              <span class="text-[10px] font-sans font-semibold text-critical border border-critical/40 px-1 py-px tracking-wide">0-Day</span>
+            )}
+          </span>
           {s != null ? (
             <span class="inline-flex items-center gap-1.5 font-mono text-xs shrink-0">
               {sev.emphasize ? (
