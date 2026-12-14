@@ -60,7 +60,7 @@
     "language": [
       "C"
     ],
-    "status": "unknown",
+    "status": "unpatched",
     "affected": "<= commit 3547c76",
     "fixedIn": null,
     "repo": "https://github.com/VulnSVNC/CVE-2026-136131",
@@ -263,9 +263,9 @@
       "C",
       "Python"
     ],
-    "status": "unknown",
+    "status": "patched",
     "affected": "<= 9.7",
-    "fixedIn": null,
+    "fixedIn": "6ab9ad8",
     "repo": "https://github.com/VulnSVNC/CVE-2026-133274",
     "rootCause": {
       "tr": "hydra-http-form.c içindeki analyze_server_response(), bir Set-Cookie başlığı fazladan baştaki boşlukla gelip aynı cookie sonraki yanıtta normal biçimde güncellendiğinde ptr - cookie - 2 ifadesini hesaplar. Bu hesap -1 üretebilir; strncpy()'nin size_t uzunluk parametresine aktarıldığında dev bir unsigned değere dönüşür ve tmpcookie tamponunun sınırları dışında yazar.",

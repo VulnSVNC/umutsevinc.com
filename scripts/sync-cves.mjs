@@ -95,6 +95,10 @@ function toEntry(record) {
     .map((d) => d.cweId)
     .filter(Boolean);
   const refs = (cna.references ?? []).map((r) => ({ label: r.name || r.url, url: r.url }));
+  // Üst kayıttaki 'patch' etiketli bir referans varsa, bu gerçekten yamalandığının
+  // en güvenilir sinyali — status'ü körü körüne 'unknown' bırakmak yerine bunu yakala.
+  const patchRef = (cna.references ?? []).find((r) => (r.tags ?? []).includes('patch'));
+  const commitMatch = patchRef?.url?.match(/\/commit\/([0-9a-f]{7,40})/i);
   return {
     id,
     product,
@@ -103,9 +107,9 @@ function toEntry(record) {
     cwe,
     cvss: Object.keys(cvss).length ? cvss : null,
     language: [],
-    status: 'unknown',
+    status: patchRef ? 'patched' : 'unknown',
     affected: cna.affected?.[0]?.versions?.[0]?.version ?? null,
-    fixedIn: null,
+    fixedIn: commitMatch ? commitMatch[1].slice(0, 7) : null,
     repo: `https://github.com/VulnSVNC/${id}`,
     rootCause: en ? { en, tr: en } : null,
     impact: null,
