@@ -7,10 +7,12 @@ import cves from '../data/cves.json';
 import pending from '../data/pending.json';
 import { SITE } from '../data/site';
 import { topScore } from '../lib/cve';
+import { totalBountyUsd } from '../lib/bounties';
 
 const scores = cves.map(topScore).filter((s): s is number => s != null);
 const maxScore = scores.length ? Math.max(...scores) : null;
 const languages = [...new Set(cves.flatMap((c) => c.language))];
+const bountyTotal = totalBountyUsd();
 const latestCve = [...cves].sort((a, b) => b.id.localeCompare(a.id))[0];
 const title = 'Umut SEVİNÇ (VulnSVNC) | Türkiye Merkezli Zafiyet Araştırmacısı & CVE Kayıtları';
 ---
@@ -69,7 +71,7 @@ const title = 'Umut SEVİNÇ (VulnSVNC) | Türkiye Merkezli Zafiyet Araştırmac
   </section>
 
   <section class="mt-14 border-y border-line" aria-label="İstatistikler / Statistics">
-    <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 divide-x-0 sm:divide-x divide-line">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 divide-x-0 sm:divide-x divide-line">
       <div class="py-5 sm:px-6">
         <div class="font-serif text-3xl text-ink font-feature-tab">{cves.length}</div>
         <div class="text-xs text-muted mt-1">Toplam CVE</div>
@@ -82,6 +84,10 @@ const title = 'Umut SEVİNÇ (VulnSVNC) | Türkiye Merkezli Zafiyet Araştırmac
         <div class="font-serif text-lg text-ink leading-snug">{languages.join(', ')}</div>
         <div class="text-xs text-muted mt-1">Hedef diller / teknolojiler</div>
       </div>
+      <a href="/odullar" class="py-5 sm:px-6 group">
+        <div class="font-serif text-3xl text-ink font-feature-tab group-hover:text-brass transition-colors">${bountyTotal.toLocaleString('en-US')}</div>
+        <div class="text-xs text-muted mt-1 group-hover:text-ink transition-colors">Bug Bounty Ödülü</div>
+      </a>
     </div>
   </section>
 

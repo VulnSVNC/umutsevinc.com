@@ -1,10 +1,12 @@
 ---
 import { SITE } from '../data/site';
 import { slugOf } from '../lib/cve';
+import { readBounties } from '../lib/bounties';
 
 interface Props { cves: any[] }
 const { cves } = Astro.props;
 const base = String(Astro.site).replace(/\/$/, '');
+const bounties = readBounties();
 
 // `image` on the Person, plus a separate WebSite node naming the same
 // person as its publisher, are what let Google resolve this domain to
@@ -26,6 +28,11 @@ const graph = {
       description: SITE.description,
       knowsAbout: SITE.expertise,
       sameAs: [SITE.github, SITE.linkedin],
+      award: bounties.map((b) => {
+        const total = b.bountyUsd + (b.fixBountyUsd ?? 0);
+        const month = new Intl.DateTimeFormat('en-US', { year: 'numeric', month: 'long' }).format(new Date(b.date));
+        return `Bug bounty award, ${b.program} via ${b.platform} — $${total} (${month}) — ${b.vulnType.en} (${b.cwe.join(', ')})`;
+      }),
       subjectOf: cves.map((c) => ({
         '@type': 'TechArticle',
         headline: `${c.id}: ${c.title}`,
