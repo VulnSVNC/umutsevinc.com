@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import { readBounties, totalBountyUsd } from '../../lib/bounties';
+
+const bounties = readBounties();
+const total = totalBountyUsd();
+const dateFmt = new Intl.DateTimeFormat('tr-TR', { year: 'numeric', month: 'long', day: 'numeric' });
+const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+---
+<Base
+  title="Bug Bounty Ödülleri | Umut SEVİNÇ (VulnSVNC)"
+  description="HackerOne ve diğer bug bounty platformları üzerinden alınan zafiyet ödülleri."
+  path="/odullar"
+  alternates={[{ hreflang: 'tr', path: '/odullar' }, { hreflang: 'en', path: '/en/odullar' }]}
+>
+  <div class="max-w-2xl">
+    <h1 class="font-serif text-3xl text-ink">Bug Bounty Ödülleri</h1>
+    <p class="mt-2 text-muted leading-relaxed">
+      Bug bounty platformları üzerinden bildirilen ve ödüllendirilen zafiyetler. Toplam {usd(total)} ödül.
+    </p>
+  </div>
+
+  <ul class="mt-10 max-w-2xl space-y-6">
+    {bounties.map((b) => (
+      <li class="border border-line bg-surface p-5">
+        <div class="flex items-center justify-between gap-3">
+          <span class="font-serif text-lg text-ink">{b.program}</span>
+          <span class="font-mono text-sm text-brass shrink-0">
+            {usd(b.bountyUsd + (b.fixBountyUsd ?? 0))}
+          </span>
+        </div>
+        <div class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-faint">
+          <span>{b.platform}</span>
+          <span aria-hidden="true">·</span>
+          <time datetime={b.date}>{dateFmt.format(new Date(b.date))}</time>
+        </div>
+        <p class="mt-3 text-sm text-muted leading-relaxed">{b.vulnType.tr}</p>
+        <div class="mt-3 flex flex-wrap gap-1.5">
+          {b.cwe.map((w) => <span class="text-[11px] font-mono text-faint border border-line px-1.5 py-0.5">{w}</span>)}
+          {b.fixBountyUsd ? (
+            <span class="text-[11px] text-faint border border-line px-1.5 py-0.5">
+              {usd(b.bountyUsd)} zafiyet ödülü + {usd(b.fixBountyUsd)} düzeltme teyidi
+            </span>
+          ) : null}
+        </div>
+        {b.status === 'disclosure_pending' && b.note ? (
+          <p class="mt-3 text-xs text-faint italic">{b.note.tr}</p>
+        ) : null}
+        {b.reportUrl ? (
+          <a href={b.reportUrl} target="_blank" rel="noopener" class="mt-3 inline-block text-xs text-faint hover:text-brass transition-colors underline decoration-line underline-offset-2">
+            Raporu görüntüle
+          </a>
+        ) : null}
+      </li>
+    ))}
+  </ul>
+</Base>

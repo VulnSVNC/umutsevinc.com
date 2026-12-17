@@ -1,0 +1,18 @@
+[
+  {
+    "id": "steam-improper-access-control-2026",
+    "program": "Steam (Valve)",
+    "platform": "HackerOne",
+    "date": "2026-12-16",
+    "bountyUsd": 750,
+    "fixBountyUsd": 100,
+    "cwe": ["CWE-284"],
+    "vulnType": { "tr": "Yetkisiz Erişim Kontrolü (Improper Access Control)", "en": "Improper Access Control" },
+    "status": "disclosure_pending",
+    "note": {
+      "tr": "Disclosure onayı bekleniyor — rapor henüz herkese açık değil, bu yüzden teknik detaylar paylaşılmıyor.",
+      "en": "Awaiting disclosure approval — the report isn't public yet, so technical details aren't shared."
+    },
+    "reportUrl": null
+  }
+]

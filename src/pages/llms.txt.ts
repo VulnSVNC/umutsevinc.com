@@ -4,11 +4,13 @@ import pending from '../data/pending.json';
 import { SITE } from '../data/site';
 import { topScore } from '../lib/cve';
 import { readPosts, hasEnBody } from '../lib/posts';
+import { readBounties, totalBountyUsd } from '../lib/bounties';
 
 export function GET({ site }: APIContext) {
   const base = String(site).replace(/\/$/, '');
   const sorted = [...cves].sort((a: any, b: any) => (topScore(b) ?? -1) - (topScore(a) ?? -1));
   const posts = readPosts();
+  const bounties = readBounties();
 
   const lines = [
     `# ${SITE.fullName} (${SITE.handle})`,
@@ -40,6 +42,14 @@ export function GET({ site }: APIContext) {
     ...posts.map((p: any) => {
       const en = hasEnBody(p.slug) ? ` — EN: ${base}/en/yazilar/${p.slug}` : '';
       return `- ${p.title.tr} (${p.date}) — ${base}/yazilar/${p.slug}${en}`;
+    }),
+    '',
+    '## Bug bounty awards',
+    `Total awarded across public bug bounty platforms: $${totalBountyUsd().toLocaleString('en-US')}.`,
+    ...bounties.map((b: any) => {
+      const total = b.bountyUsd + (b.fixBountyUsd ?? 0);
+      const pending = b.status === 'disclosure_pending' ? ' [disclosure pending, details withheld]' : '';
+      return `- ${b.program} (${b.platform}, ${b.date}): $${total} — ${b.vulnType.en} (${b.cwe.join(', ')})${pending}`;
     }),
     '',
     '## Links',
